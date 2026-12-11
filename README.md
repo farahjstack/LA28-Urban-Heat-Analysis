@@ -14,13 +14,17 @@ Los Angeles will host the 2028 Summer Olympic and Paralympic Games (LA28) in Jul
 LA28-Urban-Heat-Analysis
 │   README.md
 │   .gitignore
+│   olympics-heat-analysis.ipynb   # Full analysis: data exploration, STAC search, raster processing, results, discussion
+│   olympics-heat-analysis.html    # Rendered HTML version of the notebook
 │
-├── notebooks
-│   └── la28-urban-heat.ipynb    # Full analysis: data exploration, STAC search, raster processing, results, discussion
+├── olympics-heat-analysis_files   # Figures and supporting files for the HTML version
+│   ├── figure-html/
+│   └── libs/
 │
-└── data                          # Not tracked by git (see Data section)
+└── data                           # Not tracked by git (see Data section)
     ├── la28-facilities.csv
-    └── tl_2026_us_uac20/         # Census urban area shapefile
+    └── tl_2026_us_uac20/          # Census urban area shapefile
+
 
 ## Data
 - Landsat Collection 2 Level-2 (landsat-c2-l2, lwir11 surface temperature asset) is accessed directly in the notebook from the Microsoft Planetary Computer STAC catalog. No download is needed.
@@ -31,7 +35,8 @@ The data/ folder is listed in .gitignore, so it needs to be created locally befo
 
 ## References
 - Galaz García, C. (2026). EDS 220: Working with Environmental Datasets [Course materials]. Bren School of Environmental Science & Management, UC Santa Barbara. https://meds-eds-220.github.io/MEDS-eds-220-course/
-LA28. (2026). LA28 venues. Retrieved December 5, 2026, from (URL from course page)
+- LA28. (2026). 2028 Olympic and Paralympic competition venues. Retrieved December 5, 2026, from https://la28.org/en/games-plan/venues.html
 - U.S. Census Bureau. (2026). 2026 TIGER/Line Shapefiles: Urban Areas [Data set]. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
 - U.S. Geological Survey. (2026). Landsat Collection 2 Level-2 Science Products [Data set]. Accessed via Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2
+- UCLA Luskin Center for Innovation. (2025, July 16). UCLA teams up with USC and civic partners to cool the Los Angeles region. UCLA Newsroom. https://newsroom.ucla.edu/releases/ucla-usc-civic-partners-shade-los-angeles
 - Wikipedia. (2026). Venues of the 2028 Summer Olympics and Paralympics. Retrieved December 5, 2026, from https://en.wikipedia.org/wiki/Venues_of_the_2028_Summer_Olympics_and_Paralympics
