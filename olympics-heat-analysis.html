@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Urban Heat Around LA28 Olympic Facilities</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="olympics-heat-analysis_files/libs/clipboard/clipboard.min.js"></script>
+<script src="olympics-heat-analysis_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="olympics-heat-analysis_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="olympics-heat-analysis_files/libs/quarto-html/popper.min.js"></script>
+<script src="olympics-heat-analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="olympics-heat-analysis_files/libs/quarto-html/anchor.min.js"></script>
+<link href="olympics-heat-analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="olympics-heat-analysis_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="olympics-heat-analysis_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="olympics-heat-analysis_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="olympics-heat-analysis_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Urban Heat Around LA28 Olympic Facilities</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Author:</strong> Farah Stack</p>
+<p><strong>Repository:</strong> [https://github.com/farahjstack/LA28-Urban-Heat-Analysis.git]</p>
+<section id="about" class="level3">
+<h3 class="anchored" data-anchor-id="about">About</h3>
+<p>Los Angeles will host the 2028 Summer Olympic and Paralympic Games (LA28) in July and August, the hottest part of the year. Heat is a real concern for athletes, workers and spectators, and LA28 and regional efforts like ShadeLA plan to add shade and heat mitigation around Olympic venues [1].</p>
+<p>This notebook uses Landsat surface temperature to answer one question: <strong>on a clear summer day, which LA28 facilities sit in areas hotter or cooler than the Los Angeles urban area as a whole, and by how much?</strong> I compare the average surface temperature within 500 m of each facility to the average over the entire urban area on the same date, so every result is relative (°C above or below the urban average).</p>
+<blockquote class="blockquote">
+<p><strong>Surface temperature is not air temperature.</strong> Landsat measures heat coming off the top layer of whatever it sees from above (roofs, pavement, treetops, grass). Pavement in full sun can be far hotter than the air a few feet above it. Surface temperature shows where the built environment stores heat, not exactly how hot people feel.</p>
+</blockquote>
+</section>
+<section id="highlights" class="level3">
+<h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
+<ul>
+<li>Searching the Microsoft Planetary Computer STAC catalog with a bounding box, date range and a metadata filter (<code>eo:cloud_cover</code>), then checking which scene footprints cover every facility.</li>
+<li>Converting Landsat’s stored integer values to degrees Celsius using the scale and offset from the STAC metadata, since the file itself does not carry them.</li>
+<li>Clipping a raster to a multipolygon and computing zonal averages inside 500 m buffers around each facility.</li>
+<li>Communicating results with a diverging bar chart and a map over a satellite basemap with <code>contextily</code>.</li>
+</ul>
+</section>
+<section id="about-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="about-the-data">About the data</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Landsat Collection 2 Level-2 surface temperature</strong> (<code>landsat-c2-l2</code>)</td>
+<td>Accessed from the Microsoft Planetary Computer STAC catalog [2]. I use the <code>lwir11</code> surface temperature asset. Pixels are 30 m, resampled from the thermal sensor’s native 100 m resolution.</td>
+</tr>
+<tr class="even">
+<td><strong>Los Angeles urban area</strong></td>
+<td>U.S. Census Bureau 2026 TIGER/Line urban area polygons [3], filtered to <em>Los Angeles–Long Beach–Anaheim, CA</em>. Urban areas cover densely developed land only, so averaging over this polygon describes the city where people live, without mountains, desert or ocean. This is the reference each facility is compared to.</td>
+</tr>
+<tr class="odd">
+<td><strong>LA28 facilities</strong> (<code>la28-facilities.csv</code>)</td>
+<td>19 permanent, on-land LA28 competition facilities in the LA area with approximate coordinates, compiled from the official LA28 venue list [4] and cross-referenced with Wikipedia [5]. Temporary venues, water venues and venues outside LA are excluded. Provided in the EDS 220 course data directory.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level3">
+<h3 class="anchored" data-anchor-id="references">References</h3>
+<p>[1] ShadeLA. <em>(Title of page).</em> Retrieved December 5, 2026, from <em>(URL from course page)</em></p>
+<p>[2] U.S. Geological Survey. (2026). <em>Landsat Collection 2 Level-2 Science Products</em> [Data set]. Accessed via Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</p>
+<p>[3] U.S. Census Bureau. (2026). <em>2026 TIGER/Line Shapefiles: Urban Areas</em> [Data set]. https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html</p>
+<p>[4] LA28. (2026). <em>LA28 venues.</em> Retrieved December 5, 2026, from <em>(URL from course page)</em></p>
+<p>[5] Wikipedia. (2026). <em>Venues of the 2028 Summer Olympics and Paralympics.</em> Retrieved December 5, 2026, from https://en.wikipedia.org/wiki/Venues_of_the_2028_Summer_Olympics_and_Paralympics</p>
+<p>Galaz García, C. (2026). <em>EDS 220: Working with Environmental Datasets</em> [Course materials]. Bren School of Environmental Science &amp; Management, UC Santa Barbara. https://meds-eds-220.github.io/MEDS-eds-220-course/</p>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<div id="063e0226" class="cell" data-execution_count="95">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xarray <span class="im">as</span> xr</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rioxarray <span class="im">as</span> rioxr</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely <span class="im">import</span> box</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> shape</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> Point</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> contextily <span class="im">as</span> cx</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pystac_client</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> planetary_computer</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.patches <span class="im">as</span> mpatches</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="explore-the-vector-data" class="level2">
+<h2 class="anchored" data-anchor-id="explore-the-vector-data">1. Explore the vector Data</h2>
+<section id="los-angeles-urban-area" class="level3">
+<h3 class="anchored" data-anchor-id="los-angeles-urban-area">Los Angeles urban area</h3>
+<p>The TIGER/Line file contains every urban area in the U.S., so I load it and then keep only the Los Angeles–Long Beach–Anaheim polygon.</p>
+<div id="18b49515" class="cell" data-execution_count="96">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in Census 2026 TIGER/Line urban areas for the whole U.S.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> os.path.join(<span class="st">'data'</span>,<span class="st">'tl_2026_us_uac20'</span>,<span class="st">'tl_2026_us_uac20.shp'</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>urban_areas <span class="op">=</span> gpd.read_file(fp)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>urban_areas.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="96">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">UACE20</th>
+<th data-quarto-table-cell-role="th">GEOID20</th>
+<th data-quarto-table-cell-role="th">GEOIDFQ20</th>
+<th data-quarto-table-cell-role="th">NAME20</th>
+<th data-quarto-table-cell-role="th">NAMELSAD20</th>
+<th data-quarto-table-cell-role="th">LSAD20</th>
+<th data-quarto-table-cell-role="th">MTFCC20</th>
+<th data-quarto-table-cell-role="th">FUNCSTAT20</th>
+<th data-quarto-table-cell-role="th">ALAND20</th>
+<th data-quarto-table-cell-role="th">AWATER20</th>
+<th data-quarto-table-cell-role="th">INTPTLAT20</th>
+<th data-quarto-table-cell-role="th">INTPTLON20</th>
+<th data-quarto-table-cell-role="th">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>11139</td>
+<td>11139</td>
+<td>400C200US11139</td>
+<td>Buckeye North, AZ</td>
+<td>Buckeye North, AZ Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>7276726</td>
+<td>0</td>
+<td>+33.6716952</td>
+<td>-112.6230359</td>
+<td>MULTIPOLYGON (((-112.61257 33.65556, -112.6129...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>34286</td>
+<td>34286</td>
+<td>400C200US34286</td>
+<td>Grand Lake, CO</td>
+<td>Grand Lake, CO Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>13928267</td>
+<td>149149</td>
+<td>+40.2332399</td>
+<td>-105.8561997</td>
+<td>MULTIPOLYGON (((-105.85759 40.25798, -105.8575...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>72620</td>
+<td>72620</td>
+<td>400C200US72620</td>
+<td>Pueblo West, CO</td>
+<td>Pueblo West, CO Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>57144581</td>
+<td>36776</td>
+<td>+38.3189075</td>
+<td>-104.7570200</td>
+<td>MULTIPOLYGON (((-104.71603 38.36288, -104.7160...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>24539</td>
+<td>24539</td>
+<td>400C200US24539</td>
+<td>Douglas, MI</td>
+<td>Douglas, MI Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>10961033</td>
+<td>1401554</td>
+<td>+42.6532307</td>
+<td>-086.1968772</td>
+<td>MULTIPOLYGON (((-86.21843 42.61536, -86.21862 ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>81472</td>
+<td>81472</td>
+<td>400C200US81472</td>
+<td>Shenandoah--Frackville, PA</td>
+<td>Shenandoah--Frackville, PA Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>7587730</td>
+<td>168615</td>
+<td>+40.7986696</td>
+<td>-076.2144386</td>
+<td>MULTIPOLYGON (((-76.22126 40.79827, -76.22108 ...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="60b24e1a" class="cell" data-execution_count="97">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep only the LA--Long Beach--Anaheim urban area</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>la_urban <span class="op">=</span> urban_areas[urban_areas[<span class="st">'NAME20'</span>].<span class="bu">str</span>.contains(<span class="st">'Los Angeles'</span>)]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure exactly one urban area matched</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(la_urban) <span class="op">==</span> <span class="dv">1</span>, <span class="st">"More than one boundary contains the name Los Angeles"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>la_urban</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="97">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">UACE20</th>
+<th data-quarto-table-cell-role="th">GEOID20</th>
+<th data-quarto-table-cell-role="th">GEOIDFQ20</th>
+<th data-quarto-table-cell-role="th">NAME20</th>
+<th data-quarto-table-cell-role="th">NAMELSAD20</th>
+<th data-quarto-table-cell-role="th">LSAD20</th>
+<th data-quarto-table-cell-role="th">MTFCC20</th>
+<th data-quarto-table-cell-role="th">FUNCSTAT20</th>
+<th data-quarto-table-cell-role="th">ALAND20</th>
+<th data-quarto-table-cell-role="th">AWATER20</th>
+<th data-quarto-table-cell-role="th">INTPTLAT20</th>
+<th data-quarto-table-cell-role="th">INTPTLON20</th>
+<th data-quarto-table-cell-role="th">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">254</th>
+<td>51445</td>
+<td>51445</td>
+<td>400C200US51445</td>
+<td>Los Angeles--Long Beach--Anaheim, CA</td>
+<td>Los Angeles--Long Beach--Anaheim, CA Urban Area</td>
+<td>67</td>
+<td>G3500</td>
+<td>S</td>
+<td>4242661808</td>
+<td>45567078</td>
+<td>+33.9849958</td>
+<td>-118.1223950</td>
+<td>MULTIPOLYGON (((-118.63488 34.12502, -118.6347...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="e75ffb57" class="cell" data-execution_count="98">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the CRS and take a first look at the polygon</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(la_urban.crs)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>la_urban.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>EPSG:4269</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-5-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="la28-facilities" class="level3">
+<h3 class="anchored" data-anchor-id="la28-facilities">LA28 facilities</h3>
+<div id="60747281" class="cell" data-execution_count="99">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in LA 2028 facilities</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>facilities <span class="op">=</span> pd.read_csv(os.path.join(<span class="st">'data'</span>, <span class="st">'la28-facilities.csv'</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>facilities.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="99">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">facility</th>
+<th data-quarto-table-cell-role="th">la28_venue_name</th>
+<th data-quarto-table-cell-role="th">city</th>
+<th data-quarto-table-cell-role="th">sports</th>
+<th data-quarto-table-cell-role="th">lat</th>
+<th data-quarto-table-cell-role="th">lon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>BMO Stadium</td>
+<td>Exposition Park Stadium</td>
+<td>Los Angeles</td>
+<td>Flag Football; Lacrosse</td>
+<td>34.01281</td>
+<td>-118.28409</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Crypto.com Arena</td>
+<td>DTLA Arena</td>
+<td>Los Angeles</td>
+<td>Artistic Gymnastics; Boxing; Trampoline Gymnas...</td>
+<td>34.04300</td>
+<td>-118.26714</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Dignity Health Sports Park</td>
+<td>Carson Stadium; Carson Courts</td>
+<td>Carson</td>
+<td>Archery; Rugby Sevens; Tennis; Wheelchair Tennis</td>
+<td>33.86238</td>
+<td>-118.26291</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Dodger Stadium</td>
+<td>Dodger Stadium</td>
+<td>Los Angeles</td>
+<td>Baseball</td>
+<td>34.07363</td>
+<td>-118.23985</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Fairplex (Knight Riders Cricket Ground)</td>
+<td>Fairgrounds Cricket Stadium</td>
+<td>Pomona</td>
+<td>Cricket</td>
+<td>34.08705</td>
+<td>-117.76685</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="c6f17552" class="cell" data-execution_count="100">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Column names, data types and missing values</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>facilities.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 19 entries, 0 to 18
+Data columns (total 6 columns):
+ #   Column           Non-Null Count  Dtype  
+---  ------           --------------  -----  
+ 0   facility         19 non-null     object 
+ 1   la28_venue_name  19 non-null     object 
+ 2   city             19 non-null     object 
+ 3   sports           19 non-null     object 
+ 4   lat              19 non-null     float64
+ 5   lon              19 non-null     float64
+dtypes: float64(2), object(4)
+memory usage: 1.0+ KB</code></pre>
+</div>
+</div>
+<div id="8867a7a8" class="cell" data-execution_count="101">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of facilities in each city</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>facilities.value_counts(<span class="st">'city'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="101">
+<pre><code>city
+Los Angeles                                    8
+Carson                                         2
+Inglewood                                      2
+Pasadena                                       2
+Anaheim                                        1
+Arcadia                                        1
+Long Beach                                     1
+Pomona                                         1
+Whittier Narrows (unincorporated LA County)    1
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<p>The CSV stores coordinates as plain <code>lat</code>/<code>lon</code> columns, so I turn it into a GeoDataFrame. The coordinates are latitude/longitude in degrees, which corresponds to EPSG:4326.</p>
+<div id="6bf8fce4" class="cell" data-execution_count="102">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build point geometries from the lon/lat columns</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>facilities <span class="op">=</span> gpd.GeoDataFrame(facilities,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                              geometry<span class="op">=</span>gpd.points_from_xy(facilities.lon, facilities.lat),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>                              crs<span class="op">=</span><span class="st">'epsg:4326'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="summary-of-the-vector-data-exploration" class="level3">
+<h3 class="anchored" data-anchor-id="summary-of-the-vector-data-exploration">Summary of the vector data exploration</h3>
+<ul>
+<li><p><strong>Urban area:</strong> the TIGER/Line file has one row per U.S. urban area. Filtering on <code>NAME20</code> leaves a single multipolygon for Los Angeles–Long Beach–Anaheim, CA. It is in NAD83 (EPSG:4269), a geographic CRS with units in degrees, so it needs to be reprojected before measuring distances.</p></li>
+<li><p><strong>Facilities:</strong> the CSV has 19 rows, one per facility, and no missing values. Its 6 columns are <code>facility</code> (common name, e.g.&nbsp;SoFi Stadium), <code>la28_venue_name</code> (the name LA28 uses for the venue), <code>city</code>, <code>sports</code>, and <code>lat</code>/<code>lon</code> coordinates.</p></li>
+<li><p>The facilities are spread across <strong>9 cities</strong>. The City of Los Angeles has the most (8), followed by Carson, Inglewood and Pasadena (2 each). Anaheim, Arcadia, Long Beach, Pomona and Whittier Narrows (unincorporated LA County) have one each.</p></li>
+<li><p>The two datasets use different CRSs, and neither matches the Landsat raster, so I will reproject both to the raster’s CRS before the analysis</p></li>
+</ul>
+</section>
+</section>
+<section id="search-the-stac-catalog" class="level2">
+<h2 class="anchored" data-anchor-id="search-the-stac-catalog">2. Search the STAC catalog</h2>
+<p>I search the Planetary Computer catalog for Landsat Collection 2 Level-2 scenes over the urban area between June 1 and September 30, 2026. STAC searches expect the bounding box in longitude/latitude (EPSG:4326), so I reproject the urban area before taking its bounds. The <code>query</code> argument keeps only scenes with less than 10% cloud cover, since clouds block the thermal sensor’s view of the ground.</p>
+<div id="2c176c5a" class="cell" data-execution_count="103">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open the Microsoft Planetary Computer STAC catalog</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>catalog <span class="op">=</span> pystac_client.Client.<span class="bu">open</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://planetarycomputer.microsoft.com/api/stac/v1"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    modifier<span class="op">=</span>planetary_computer.sign_inplace,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="3ef37c15" class="cell" data-execution_count="104">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bounding box of the urban area as [min, lon, min, lat, max, lon, max lat]</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>la_box <span class="op">=</span> <span class="bu">list</span>(la_urban.to_crs(<span class="st">'epsg:4326'</span>).total_bounds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="e52281f6" class="cell" data-execution_count="105">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Search for nearly cloud-free summer 2026 scenes</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>search <span class="op">=</span> catalog.search(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    collections<span class="op">=</span>[<span class="st">'landsat-c2-l2'</span>],          <span class="co"># Search for Landsat Collection 2 Level-2 scenes</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    bbox<span class="op">=</span>la_box,                            <span class="co"># Search for scenes that contain the urban areas </span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    datetime<span class="op">=</span><span class="st">'2026-06-01/2026-09-30'</span>,       <span class="co"># Search for scenes that were from June 1- September 30, 2026</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    query<span class="op">=</span>{<span class="st">'eo:cloud_cover'</span>: {<span class="st">'lt'</span>: <span class="dv">10</span>}},)  <span class="co"># Search for scenes with less than 10% cloud cover</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co"># All items that satisfy these conditions</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>items <span class="op">=</span> search.item_collection()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="pick-a-scene" class="level2">
+<h2 class="anchored" data-anchor-id="pick-a-scene">3. Pick a scene</h2>
+<p>Landsat scenes are tiles, and Los Angeles sits near the corner of one, so a scene can intersect the search box without covering every facility. The loop below goes through each scene and prints three things: its ID, its cloud cover (%), and whether all 19 facilities fall inside its footprint. <code>shape()</code> converts the item’s footprint, stored as GeoJSON, into a shapely polygon so I can use <code>.within()</code>.</p>
+<div id="b6b65405" class="cell" data-execution_count="106">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scene footprints are in lon/lat, so the facilities need to be too</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>facilities_4326 <span class="op">=</span> facilities.set_crs(<span class="st">'epsg:4326'</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> items:</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    footprint <span class="op">=</span> shape(item.geometry)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(item.<span class="bu">id</span>,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>          item.properties[<span class="st">'eo:cloud_cover'</span>],</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>          <span class="st">'covers all facilities:'</span>, facilities_4326.within(footprint).<span class="bu">all</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>LC09_L2SP_041036_20260930_02_T1 0.64 covers all facilities: True
+LC08_L2SP_042036_20260929_02_T1 0.15 covers all facilities: False
+LC09_L2SP_040036_20260923_02_T1 0.02 covers all facilities: False
+LC08_L2SP_041036_20260922_02_T1 0.43 covers all facilities: True
+LC08_L2SP_040036_20260915_02_T1 0.87 covers all facilities: False
+LC09_L2SP_041036_20260914_02_T1 1.62 covers all facilities: True
+LC08_L2SP_042036_20260913_02_T1 4.54 covers all facilities: False
+LC09_L2SP_042036_20260905_02_T1 0.05 covers all facilities: False
+LC08_L2SP_040037_20260830_02_T1 1.44 covers all facilities: False
+LC09_L2SP_040036_20260822_02_T1 0.06 covers all facilities: False
+LC08_L2SP_041036_20260821_02_T1 0.21 covers all facilities: True
+LC08_L2SP_040036_20260814_02_T1 0.08 covers all facilities: False
+LC09_L2SP_040036_20260806_02_T1 1.78 covers all facilities: False
+LC08_L2SP_041036_20260805_02_T1 8.48 covers all facilities: True
+LC08_L2SP_040036_20260729_02_T1 0.0 covers all facilities: False
+LC09_L2SP_041036_20260728_02_T1 6.44 covers all facilities: True
+LC09_L2SP_040036_20260721_02_T1 8.05 covers all facilities: False
+LC09_L2SP_040037_20260705_02_T1 3.19 covers all facilities: False
+LC08_L2SP_040036_20260627_02_T1 2.54 covers all facilities: False
+LC09_L2SP_040036_20260619_02_T1 5.21 covers all facilities: False
+LC08_L2SP_040036_20260611_02_T1 0.04 covers all facilities: False
+LC09_L2SP_041036_20260610_02_T1 1.89 covers all facilities: True
+LC09_L2SP_040036_20260603_02_T1 5.04 covers all facilities: False</code></pre>
+</div>
+</div>
+<div id="635ea5a7" class="cell" data-execution_count="107">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>facilities_4326 <span class="op">=</span> facilities.to_crs(<span class="st">'epsg:4326'</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> scene_item <span class="kw">in</span> items:</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    footprint <span class="op">=</span> shape(scene_item.geometry)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(scene_item.<span class="bu">id</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>          scene_item.properties[<span class="st">'eo:cloud_cover'</span>],</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>          <span class="st">'covers all facilities:'</span>, facilities_4326.within(footprint).<span class="bu">all</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>LC09_L2SP_041036_20260930_02_T1 0.64 covers all facilities: True
+LC08_L2SP_042036_20260929_02_T1 0.15 covers all facilities: False
+LC09_L2SP_040036_20260923_02_T1 0.02 covers all facilities: False
+LC08_L2SP_041036_20260922_02_T1 0.43 covers all facilities: True
+LC08_L2SP_040036_20260915_02_T1 0.87 covers all facilities: False
+LC09_L2SP_041036_20260914_02_T1 1.62 covers all facilities: True
+LC08_L2SP_042036_20260913_02_T1 4.54 covers all facilities: False
+LC09_L2SP_042036_20260905_02_T1 0.05 covers all facilities: False
+LC08_L2SP_040037_20260830_02_T1 1.44 covers all facilities: False
+LC09_L2SP_040036_20260822_02_T1 0.06 covers all facilities: False
+LC08_L2SP_041036_20260821_02_T1 0.21 covers all facilities: True
+LC08_L2SP_040036_20260814_02_T1 0.08 covers all facilities: False
+LC09_L2SP_040036_20260806_02_T1 1.78 covers all facilities: False
+LC08_L2SP_041036_20260805_02_T1 8.48 covers all facilities: True
+LC08_L2SP_040036_20260729_02_T1 0.0 covers all facilities: False
+LC09_L2SP_041036_20260728_02_T1 6.44 covers all facilities: True
+LC09_L2SP_040036_20260721_02_T1 8.05 covers all facilities: False
+LC09_L2SP_040037_20260705_02_T1 3.19 covers all facilities: False
+LC08_L2SP_040036_20260627_02_T1 2.54 covers all facilities: False
+LC09_L2SP_040036_20260619_02_T1 5.21 covers all facilities: False
+LC08_L2SP_040036_20260611_02_T1 0.04 covers all facilities: False
+LC09_L2SP_041036_20260610_02_T1 1.89 covers all facilities: True
+LC09_L2SP_040036_20260603_02_T1 5.04 covers all facilities: False</code></pre>
+</div>
+</div>
+<p><strong>What the output shows:</strong> the search returned 24 scenes with less than 10% cloud cover between June and September 2026. They come from three Landsat paths: 040, 041 and 042. Only the <strong>7 scenes from path 041, row 036</strong> cover all 19 facilities. Scenes from path 040 sit too far east and scenes from path 042 too far west, so each one cuts off part of the urban area.</p>
+<p><strong>Scene choice:</strong> I use <strong>LC08_L2SP_041036_20260821_02_T1</strong>, a Landsat 8 scene from <strong>August 21, 2026</strong>. It covers all 19 facilities, and at <strong>0.21% cloud cover</strong> it is the clearest of the 7 scenes that do. It is also from late August, the same time of year as the Games (July–August), so it shows peak summer conditions.</p>
+<div id="b04725b3" class="cell" data-execution_count="108">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select the 11 scene from the list. </span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>item <span class="op">=</span> items[<span class="dv">10</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>As an extra check, I plot a low-resolution true color image of the scene to confirm it is claer over Los Angeles.</p>
+<div id="8e623b4b" class="cell" data-execution_count="109">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the RGB image for additional exploration</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>rgb <span class="op">=</span> xr.concat(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    [rioxr.open_rasterio(item.assets[b].href, overview_level<span class="op">=</span><span class="dv">2</span>) <span class="cf">for</span> b <span class="kw">in</span> [<span class="st">'red'</span>, <span class="st">'green'</span>, <span class="st">'blue'</span>]],</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    dim<span class="op">=</span><span class="st">'band'</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>rgb.plot.imshow(robust<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="access-the-surface-temperature-raster" class="level2">
+<h2 class="anchored" data-anchor-id="access-the-surface-temperature-raster">4. Access the surface temperature raster</h2>
+<p>I open the <code>lwir11</code> surface temperature asset. <code>masked=True</code> turns the no-data pixels into <code>NaN</code> so they are ignored in calculations and plots.</p>
+<div id="3d632fe5" class="cell" data-execution_count="110">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open the surface temperature asset, masking no-data values</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>surface_temp <span class="op">=</span> rioxr.open_rasterio(item.assets[<span class="st">'lwir11'</span>].href, masked<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>surface_temp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="110">
+<div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewbox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewbox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in jupyterlab.
+ *
+ */
+
+:root {
+  --xr-font-color0: var(--jp-content-font-color0, rgba(0, 0, 0, 1));
+  --xr-font-color2: var(--jp-content-font-color2, rgba(0, 0, 0, 0.54));
+  --xr-font-color3: var(--jp-content-font-color3, rgba(0, 0, 0, 0.38));
+  --xr-border-color: var(--jp-border-color2, #e0e0e0);
+  --xr-disabled-color: var(--jp-layout-color3, #bdbdbd);
+  --xr-background-color: var(--jp-layout-color0, white);
+  --xr-background-color-row-even: var(--jp-layout-color1, white);
+  --xr-background-color-row-odd: var(--jp-layout-color2, #eeeeee);
+}
+
+html[theme=dark],
+html[data-theme=dark],
+body[data-theme=dark],
+body.vscode-dark {
+  --xr-font-color0: rgba(255, 255, 255, 1);
+  --xr-font-color2: rgba(255, 255, 255, 0.54);
+  --xr-font-color3: rgba(255, 255, 255, 0.38);
+  --xr-border-color: #1F1F1F;
+  --xr-disabled-color: #515151;
+  --xr-background-color: #111111;
+  --xr-background-color-row-even: #111111;
+  --xr-background-color-row-odd: #313131;
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: solid 1px var(--xr-border-color);
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-array-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type {
+  color: var(--xr-font-color2);
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item input {
+  display: inline-block;
+  opacity: 0;
+}
+
+.xr-section-item input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item input:focus + label {
+  border: 2px solid var(--xr-font-color0);
+}
+
+.xr-section-item input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.5em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: '►';
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: '▼';
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+.xr-section-details {
+  display: none;
+  grid-column: 1 / -1;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: '(';
+}
+
+.xr-dim-list:after {
+  content: ')';
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ',';
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  margin-bottom: 0;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  background-color: var(--xr-background-color) !important;
+  padding-bottom: 5px !important;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-background-color);
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+</style><pre class="xr-text-repr-fallback">&lt;xarray.DataArray (band: 1, y: 7891, x: 7761)&gt; Size: 245MB
+[61242051 values with dtype=float32]
+Coordinates:
+  * band         (band) int64 8B 1
+  * x            (x) float64 62kB 2.64e+05 2.64e+05 ... 4.968e+05 4.968e+05
+  * y            (y) float64 63kB 3.949e+06 3.949e+06 ... 3.712e+06 3.712e+06
+    spatial_ref  int64 8B 0
+Attributes:
+    AREA_OR_POINT:  Point
+    scale_factor:   1.0
+    add_offset:     0.0</pre><div class="xr-wrap" style="display:none"><div class="xr-header"><div class="xr-obj-type">xarray.DataArray</div><div class="xr-array-name"></div><ul class="xr-dim-list"><li><span class="xr-has-index">band</span>: 1</li><li><span class="xr-has-index">y</span>: 7891</li><li><span class="xr-has-index">x</span>: 7761</li></ul></div><ul class="xr-sections"><li class="xr-section-item"><div class="xr-array-wrap"><input id="section-820279ef-2aab-4552-a59d-5c554a111b8f" class="xr-array-in" type="checkbox" checked=""><label for="section-820279ef-2aab-4552-a59d-5c554a111b8f" title="Show/hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-array-preview xr-preview"><span>...</span></div><div class="xr-array-data"><pre>[61242051 values with dtype=float32]</pre></div></div></li><li class="xr-section-item"><input id="section-259b28ce-4831-47c1-8fea-368f74b035a0" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-259b28ce-4831-47c1-8fea-368f74b035a0" class="xr-section-summary">Coordinates: <span>(4)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">band</span></div><div class="xr-var-dims">(band)</div><div class="xr-var-dtype">int64</div><div class="xr-var-preview xr-preview">1</div><input id="attrs-c31ba109-5fc1-46e1-87b1-8a8fa7f883bf" class="xr-var-attrs-in" type="checkbox" disabled=""><label for="attrs-c31ba109-5fc1-46e1-87b1-8a8fa7f883bf" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-8c037dc6-eba0-436f-898d-043a5288d47a" class="xr-var-data-in" type="checkbox"><label for="data-8c037dc6-eba0-436f-898d-043a5288d47a" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"></dl></div><div class="xr-var-data"><pre>array([1])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">x</span></div><div class="xr-var-dims">(x)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">2.64e+05 2.64e+05 ... 4.968e+05</div><input id="attrs-eb142f09-4eb0-4cc7-aabb-59619115e915" class="xr-var-attrs-in" type="checkbox" disabled=""><label for="attrs-eb142f09-4eb0-4cc7-aabb-59619115e915" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-02c4c8a3-41ce-4da8-a12a-9f4d3020c08f" class="xr-var-data-in" type="checkbox"><label for="data-02c4c8a3-41ce-4da8-a12a-9f4d3020c08f" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"></dl></div><div class="xr-var-data"><pre>array([264000., 264030., 264060., ..., 496740., 496770., 496800.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span class="xr-has-index">y</span></div><div class="xr-var-dims">(y)</div><div class="xr-var-dtype">float64</div><div class="xr-var-preview xr-preview">3.949e+06 3.949e+06 ... 3.712e+06</div><input id="attrs-aa6315a7-6254-404f-812d-56ebac7db783" class="xr-var-attrs-in" type="checkbox" disabled=""><label for="attrs-aa6315a7-6254-404f-812d-56ebac7db783" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-f2dd9746-1bee-4da2-8d7e-4b90efb753b2" class="xr-var-data-in" type="checkbox"><label for="data-f2dd9746-1bee-4da2-8d7e-4b90efb753b2" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"></dl></div><div class="xr-var-data"><pre>array([3948600., 3948570., 3948540., ..., 3711960., 3711930., 3711900.])</pre></div></li><li class="xr-var-item"><div class="xr-var-name"><span>spatial_ref</span></div><div class="xr-var-dims">()</div><div class="xr-var-dtype">int64</div><div class="xr-var-preview xr-preview">0</div><input id="attrs-ba9b4cba-72d5-4033-87df-4ce87dd48da1" class="xr-var-attrs-in" type="checkbox"><label for="attrs-ba9b4cba-72d5-4033-87df-4ce87dd48da1" title="Show/Hide attributes"><svg class="icon xr-icon-file-text2"><use href="#icon-file-text2"></use></svg></label><input id="data-6a4177d8-33ad-4703-abf4-cb48cae4981b" class="xr-var-data-in" type="checkbox"><label for="data-6a4177d8-33ad-4703-abf4-cb48cae4981b" title="Show/Hide data repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-var-attrs"><dl class="xr-attrs"><dt><span>crs_wkt :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>semi_major_axis :</span></dt><dd>6378137.0</dd><dt><span>semi_minor_axis :</span></dt><dd>6356752.314245179</dd><dt><span>inverse_flattening :</span></dt><dd>298.257223563</dd><dt><span>reference_ellipsoid_name :</span></dt><dd>WGS 84</dd><dt><span>longitude_of_prime_meridian :</span></dt><dd>0.0</dd><dt><span>prime_meridian_name :</span></dt><dd>Greenwich</dd><dt><span>geographic_crs_name :</span></dt><dd>WGS 84</dd><dt><span>horizontal_datum_name :</span></dt><dd>World Geodetic System 1984</dd><dt><span>projected_crs_name :</span></dt><dd>WGS 84 / UTM zone 11N</dd><dt><span>grid_mapping_name :</span></dt><dd>transverse_mercator</dd><dt><span>latitude_of_projection_origin :</span></dt><dd>0.0</dd><dt><span>longitude_of_central_meridian :</span></dt><dd>-117.0</dd><dt><span>false_easting :</span></dt><dd>500000.0</dd><dt><span>false_northing :</span></dt><dd>0.0</dd><dt><span>scale_factor_at_central_meridian :</span></dt><dd>0.9996</dd><dt><span>spatial_ref :</span></dt><dd>PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</dd><dt><span>GeoTransform :</span></dt><dd>263985.0 30.0 0.0 3948615.0 0.0 -30.0</dd></dl></div><div class="xr-var-data"><pre>array(0)</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-81ae6f90-ae28-4e7b-9478-f9b0210234f9" class="xr-section-summary-in" type="checkbox"><label for="section-81ae6f90-ae28-4e7b-9478-f9b0210234f9" class="xr-section-summary">Indexes: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><ul class="xr-var-list"><li class="xr-var-item"><div class="xr-index-name"><div>band</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-70bfa8e0-9cc0-40c8-b076-1d340e7a0794" class="xr-index-data-in" type="checkbox"><label for="index-70bfa8e0-9cc0-40c8-b076-1d340e7a0794" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([1], dtype='int64', name='band'))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>x</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-9ee6c47f-c390-4f8c-9d81-c77125735380" class="xr-index-data-in" type="checkbox"><label for="index-9ee6c47f-c390-4f8c-9d81-c77125735380" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([264000.0, 264030.0, 264060.0, 264090.0, 264120.0, 264150.0, 264180.0,
+       264210.0, 264240.0, 264270.0,
+       ...
+       496530.0, 496560.0, 496590.0, 496620.0, 496650.0, 496680.0, 496710.0,
+       496740.0, 496770.0, 496800.0],
+      dtype='float64', name='x', length=7761))</pre></div></li><li class="xr-var-item"><div class="xr-index-name"><div>y</div></div><div class="xr-index-preview">PandasIndex</div><div></div><input id="index-aab94e5c-72e3-4744-989b-2eae0801b2b6" class="xr-index-data-in" type="checkbox"><label for="index-aab94e5c-72e3-4744-989b-2eae0801b2b6" title="Show/Hide index repr"><svg class="icon xr-icon-database"><use href="#icon-database"></use></svg></label><div class="xr-index-data"><pre>PandasIndex(Index([3948600.0, 3948570.0, 3948540.0, 3948510.0, 3948480.0, 3948450.0,
+       3948420.0, 3948390.0, 3948360.0, 3948330.0,
+       ...
+       3712170.0, 3712140.0, 3712110.0, 3712080.0, 3712050.0, 3712020.0,
+       3711990.0, 3711960.0, 3711930.0, 3711900.0],
+      dtype='float64', name='y', length=7891))</pre></div></li></ul></div></li><li class="xr-section-item"><input id="section-828c7bdc-02d0-443f-b99e-23e76f3fd02d" class="xr-section-summary-in" type="checkbox" checked=""><label for="section-828c7bdc-02d0-443f-b99e-23e76f3fd02d" class="xr-section-summary">Attributes: <span>(3)</span></label><div class="xr-section-inline-details"></div><div class="xr-section-details"><dl class="xr-attrs"><dt><span>AREA_OR_POINT :</span></dt><dd>Point</dd><dt><span>scale_factor :</span></dt><dd>1.0</dd><dt><span>add_offset :</span></dt><dd>0.0</dd></dl></div></li></ul></div></div>
+</div>
+</div>
+<div id="104f186c" class="cell" data-execution_count="111">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the raster together with the facilities and the urban area polygon</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'CRS:'</span>, surface_temp.rio.crs)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Projected:'</span>, surface_temp.rio.crs.is_projected)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Units'</span>, surface_temp.rio.crs.linear_units)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Resolution:'</span>, surface_temp.rio.resolution)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>CRS: EPSG:32611
+Projected: True
+Units metre
+Resolution: &lt;bound method XRasterBase.resolution of &lt;rioxarray.raster_array.RasterArray object at 0x3043f2f90&gt;&gt;</code></pre>
+</div>
+</div>
+<p>The raster uses a projected UTM CRS in meters. I reproject the urban area and the facilities to match it, which also means the 500 m buffers later on will be in meters.</p>
+<div id="88b087fb" class="cell" data-execution_count="112">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(facilities.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>epsg:4326</code></pre>
+</div>
+</div>
+<div id="49646b1b" class="cell" data-execution_count="113">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject the vector data to the raster's CRS</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>la_urban_match <span class="op">=</span> la_urban.to_crs(surface_temp.rio.crs)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> la_urban_match.crs <span class="op">==</span> surface_temp.rio.crs</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>facilities_match <span class="op">=</span> facilities.to_crs(surface_temp.rio.crs)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> facilities_match.crs <span class="op">==</span> surface_temp.rio.crs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="3df605d3" class="cell" data-execution_count="114">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Map the raw raster with the urban area and the facilities</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Raster</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>surface_temp.plot(ax<span class="op">=</span>ax, cmap <span class="op">=</span> <span class="st">'Oranges'</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Urban areas</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>la_urban_match.boundary.plot(ax<span class="op">=</span>ax, alpha <span class="op">=</span> <span class="fl">0.7</span>, linewidth <span class="op">=</span> <span class="fl">0.5</span>, color <span class="op">=</span> <span class="st">'black'</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Facilities</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>facilities_match.plot(ax<span class="op">=</span>ax, color <span class="op">=</span> <span class="st">'black'</span>)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Temperature, Los Angeles Urban Areas, and LA28 Facilities'</span>)</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'off'</span>)</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>plt.show() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-21-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="clip-and-convert-to-degrees-celsius" class="level2">
+<h2 class="anchored" data-anchor-id="clip-and-convert-to-degrees-celsius">5. Clip and convert to degrees Celsius</h2>
+<p>The raster values are integers, not temperatures. Landsat stores them this way to save space, and they convert back with</p>
+<p><span class="math display">\[\text{temperature (K)} = \text{stored value} \times \text{scale} + \text{offset}\]</span></p>
+<p>The scale and offset are not in the file itself (rioxarray reports defaults of 1 and 0), but they are in the asset’s STAC metadata:</p>
+<div id="8bbca95c" class="cell" data-execution_count="115">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore the item</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>item.assets[<span class="st">'lwir11'</span>].extra_fields[<span class="st">'raster:bands'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="115">
+<pre><code>[{'unit': 'kelvin',
+  'scale': 0.00341802,
+  'nodata': 0,
+  'offset': 149,
+  'data_type': 'uint16',
+  'spatial_resolution': 30}]</code></pre>
+</div>
+</div>
+<div id="b14c16e0" class="cell" data-execution_count="116">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert raster values from Kelvin to Celsius</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Isolate the temp values</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>surface_temp_values <span class="op">=</span> item.assets[<span class="st">'lwir11'</span>].extra_fields[<span class="st">'raster:bands'</span>][<span class="dv">0</span>]</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Get values into Kelvin</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>temp_k <span class="op">=</span> surface_temp <span class="op">*</span> surface_temp_values[<span class="st">'scale'</span>] <span class="op">+</span> surface_temp_values[<span class="st">'offset'</span>]</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to Celsius</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>temp_c <span class="op">=</span> temp_k <span class="op">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="56f00095" class="cell" data-execution_count="117">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip the raster with surface temperautres in Celsius to the urban multipolygon</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>temp_c_clip <span class="op">=</span> temp_c.rio.clip_box(<span class="op">*</span>la_urban_match.total_bounds).rio.clip(la_urban_match.geometry)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="7bbe3d4f" class="cell" data-execution_count="118">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject lulc_bbox and fire perimeter to match CA crs</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>temp_c_clip.plot(ax<span class="op">=</span>ax, cmap <span class="op">=</span> <span class="st">'gist_heat_r'</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>facilities_match.plot(ax<span class="op">=</span>ax, alpha <span class="op">=</span> <span class="fl">0.5</span>, color <span class="op">=</span> <span class="st">'black'</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>ax.set_frame_on(<span class="va">False</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.set_xlabel('x coordinate of projection')</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="co"># ax.set_ylabel('y coordinate of projection')</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Temperature (ºC) in Los Angeles Urban Areas</span><span class="ch">\n</span><span class="st">and LA28 facilities'</span>)</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'off'</span>)</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>plt.show() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-25-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="9f70c165" class="cell" data-execution_count="119">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>band_info <span class="op">=</span> item.assets[<span class="st">'lwir11'</span>].extra_fields[<span class="st">'raster:bands'</span>][<span class="dv">0</span>]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>band_info</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="119">
+<pre><code>{'unit': 'kelvin',
+ 'scale': 0.00341802,
+ 'nodata': 0,
+ 'offset': 149,
+ 'data_type': 'uint16',
+ 'spatial_resolution': 30}</code></pre>
+</div>
+</div>
+<div id="96ab966e" class="cell" data-execution_count="120">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>scale <span class="op">=</span> band_info[<span class="st">'scale'</span>]</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>offset <span class="op">=</span> band_info[<span class="st">'offset'</span>]</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip to the urban area's bounding box first (fast), and convert to °C</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>st_box_c <span class="op">=</span> st.rio.clip_box(<span class="op">*</span>urban_la_utm.total_bounds) <span class="op">*</span> scale <span class="op">+</span> offset <span class="op">-</span> <span class="fl">273.15</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Then clip to the urban area polygon</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>st_urban_c <span class="op">=</span> st_box_c.rio.clip(urban_la_utm.geometry, crs<span class="op">=</span>urban_la_utm.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="facilities-vs.-the-urban-area" class="level2">
+<h2 class="anchored" data-anchor-id="facilities-vs.-the-urban-area">6. Facilities vs.&nbsp;the urban area</h2>
+<p>Plan: 1. Calculate the mean surface temperature of the whole urban area (one number). 2. Buffer each facility by 500 m (in the UTM CRS, so units are meters). 3. Find mean temp of values in 500 m buffer 4. Subtract the facilities buffer mean temperature and the mean temperature of the entire urban area</p>
+<div id="3cbd125a" class="cell" data-execution_count="121">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (1) Find the mean surface temp of the la urban area </span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>urban_av_temp <span class="op">=</span> temp_c_clip.mean().item()</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) Create 500 m buffer for all of the facilities, add that as a new column </span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>facilities_match[<span class="st">"geometry"</span>] <span class="op">=</span> facilities_match.geometry.<span class="bu">buffer</span>(<span class="dv">500</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="830c9be7" class="cell" data-execution_count="122">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make a new column with the difference in temperature </span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># The for loop is within the brackets</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>facilities_match[<span class="st">'temp_diff'</span>] <span class="op">=</span> [</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    temp_c.rio.clip([facility]).mean().item() <span class="op">-</span> urban_av_temp</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> facility <span class="kw">in</span> facilities_match.geometry </span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) temp_c.rio.clip([facility]).mean().item() finds the average temperature in the 500 m buffer of the facility </span></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a><span class="co"># (4) - urban_av_temp subtracts the average temperature from the facility's average temperature </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="difference-plot" class="level2">
+<h2 class="anchored" data-anchor-id="difference-plot">7. Difference plot</h2>
+<div id="91211903" class="cell" data-execution_count="123">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>plot_data <span class="op">=</span> facilities_match.set_index(<span class="st">'facility'</span>).sort_values(<span class="st">'temp_diff'</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>colors <span class="op">=</span> [<span class="st">'tab:red'</span> <span class="cf">if</span> d <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">'tab:blue'</span> <span class="cf">for</span> d <span class="kw">in</span> plot_data[<span class="st">'temp_diff'</span>]]</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> plot_data[<span class="st">'temp_diff'</span>].plot.barh(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">7</span>), color<span class="op">=</span>colors)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="ss">f'Mean surface temperature within 500 m minus urban average (</span><span class="sc">{</span>urban_av_temp<span class="sc">:.1f}</span><span class="ss"> °C)'</span>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">''</span>)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Surface temperature around LA28 facilities</span><span class="ch">\n</span><span class="st">August 21, 2026, 8 PM PST'</span>)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-30-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="1e2258b7" class="cell" data-execution_count="124">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the maximum temeprature to set the bounds for plotting</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>max_temp <span class="op">=</span> plot_data[<span class="st">'temp_diff'</span>].<span class="bu">abs</span>().<span class="bu">max</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="final-map" class="level2">
+<h2 class="anchored" data-anchor-id="final-map">8. Final map</h2>
+<div id="c23e0c8b" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>f, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">8</span>))</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set the boundary of the points based on the maximum temperature</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>plot_data.plot(ax<span class="op">=</span>ax, column<span class="op">=</span><span class="st">'temp_diff'</span>, vmin<span class="op">=</span> <span class="op">-</span>max_temp<span class="op">+</span><span class="dv">4</span>, vmax <span class="op">=</span> max_temp<span class="op">-</span><span class="dv">4</span>, cmap<span class="op">=</span><span class="st">'seismic'</span>, </span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>               legend<span class="op">=</span><span class="va">True</span>, legend_kwds<span class="op">=</span>{<span class="st">'label'</span>: <span class="st">'Difference from urban average (ºC)'</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Add Basemap</span></span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>cx.add_basemap(</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    ax,</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    crs <span class="op">=</span> temp_c.rio.crs,</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    source <span class="op">=</span> cx.providers.Esri.WorldImagery</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Ground surface temperature within 500 m of LA28 venues compared to the Los Angeles Urban Average</span><span class="ch">\n</span><span class="st">Landsat, August 21, 2026, 8 PM PST. Colors capped at -6ºC"</span>)</span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>plt.axis(<span class="st">'off'</span>)</span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-17"><a href="#cb40-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="olympics-heat-analysis_files/figure-html/cell-32-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">9. Discussion</h2>
+<p><strong>Which scene did you use? Which facilities have the minimum and maximum difference from the urban average?</strong></p>
+<p>I used the Landsat scene from <strong>August 21, 2026</strong> at [time printed by <code>scene_label</code> above]. The urban average surface temperature was <strong>48.7 °C</strong>. <strong>Fairplex (Knight Riders Cricket Ground)</strong> had the largest difference, about <strong>+3.5 °C</strong> above the urban average. <strong>Riviera Country Club</strong> had the smallest, about <strong>−10.1 °C</strong> below it.</p>
+<p><strong>Two limitations of the data.</strong> 1. <strong>Surface temperature is not air temperature.</strong> Landsat measures the top layer of roofs, pavement, grass and trees, not the air people breathe. A stadium surrounded by asphalt can read very hot even if the air in the stands is cooler. Roof materials also matter: a reflective roof can make a venue look cooler from above without changing conditions inside.</p>
+<ol start="2" type="1">
+<li><strong>Coarse, single-moment measurements.</strong> The thermal sensor’s native resolution is about 100 m (resampled to 30 m), so small features like shade structures and tree rows blur together. The scene is a single late-morning snapshot. It misses the afternoon heat peak and the evening, when pavement releases stored heat. The facility coordinates are also approximate.</li>
+</ol>
+<p><strong>Two limitations of the methods.</strong> 1. <strong>A 500 m buffer mixes the venue with whatever surrounds it.</strong> Long Beach Arena is a clear example: it sits on the waterfront, so its buffer includes ocean and harbor water. That pulls its average down (about −5.2 °C) for reasons that have nothing to do with the venue. Every venue also gets the same size circle, whether it is a small arena or a large racetrack.</p>
+<ol start="2" type="1">
+<li><strong>One date and one urban-wide mean.</strong> The ranking comes from a single clear day and could change with different weather. Averaging several summer scenes would be more reliable. Comparing everything to one urban average also hides the natural coast-to-inland temperature gradient in LA, so inland venues partly look hot just because they are inland.</li>
+</ol>
+<p><strong>Results in relation to the facilities’ locations and type of facility</strong></p>
+<p>Location matters a lot. The three hottest facilities are all inland, far from the ocean breeze: <strong>Fairplex</strong> in Pomona (about +3.5 °C), <strong>Honda Center</strong> in Anaheim (+2.6 °C) and <strong>Santa Anita Park</strong> in Arcadia (+2.6 °C). The coolest are near the coast: <strong>Riviera Country Club</strong> in Pacific Palisades (−10.1 °C) and <strong>Long Beach Arena</strong> (−5.2 °C).</p>
+<p>What surrounds each venue matters just as much. The hotter facilities are surrounded by large surface parking lots, bare dirt or dry open ground: fairgrounds, a horse racing track, and the parking lots around Honda Center and <strong>Dodger Stadium</strong> (+1.5 °C). The cooler facilities are next to vegetation:</p>
+<ul>
+<li>Riviera is an irrigated golf course.</li>
+<li>The <strong>Rose Bowl</strong> (−1.5 °C) and <strong>Rose Bowl Aquatics Center</strong> (−4.1 °C) sit in the Arroyo Seco next to Brookside Golf Course.</li>
+<li>The <strong>Coliseum</strong> (−1.7 °C) and <strong>BMO Stadium</strong> (−0.5 °C) are in Exposition Park, which has lawns and the rose garden.</li>
+</ul>
+<p>The downtown venues (<strong>Crypto.com Arena</strong>, <strong>Los Angeles Convention Center</strong>, <strong>Peacock Theater</strong>) are all within about 1 °C of the urban average. That fits a dense mix of roofs, streets and buildings that shade each other. <strong>SoFi Stadium</strong> (−2.6 °C) is cooler than I expected given its parking. One possible reason is its large light-colored, translucent roof, which reflects more sunlight than dark pavement.</p>
+<p><strong>Which venue would you prioritize for heat mitigation, and why? What else would you need to know?</strong></p>
+<p>I would prioritize <strong>Fairplex</strong>. It had the highest surface temperature relative to the urban average (about +3.5 °C), and it is in inland Pomona, where summer air temperatures also tend to run higher than near the coast. It will host cricket, an outdoor sport played over long daytime sessions. Players, workers and spectators would be exposed for hours, surrounded by fairgrounds and parking lots that store heat. Shade structures, trees, cooling stations and lighter-colored paving around spectator areas and walking routes could make a real difference there.</p>
+<p>Beyond this analysis, I would need to know:</p>
+<ul>
+<li><strong>Air temperature, humidity and heat index</strong> at the venue during event hours, not just surface temperature</li>
+<li><strong>The event schedule:</strong> dates, times of day, and whether events are indoors or outdoors</li>
+<li><strong>Existing shade and cooling</strong> at the venue, and where spectators and workers will stand or walk</li>
+<li><strong>Expected crowd size</strong></li>
+<li><strong>Several summer scenes</strong>, to confirm Fairplex is consistently hot and not just on August 21</li>
+<li><strong>Heat vulnerability of the surrounding neighborhood</strong> (e.g., tree canopy and demographic data), so mitigation also benefits residents after the Games</li>
+</ul>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
