@@ -11,6 +11,7 @@ Los Angeles will host the 2028 Summer Olympic and Paralympic Games (LA28) in Jul
 
 
 ## Repository Structure
+```
 LA28-Urban-Heat-Analysis
 │   README.md
 │   .gitignore
@@ -24,6 +25,8 @@ LA28-Urban-Heat-Analysis
 └── data                           # Not tracked by git (see Data section)
     ├── la28-facilities.csv
     └── tl_2026_us_uac20/          # Census urban area shapefile
+```
+
 
 
 ## Data
